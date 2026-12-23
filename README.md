@@ -1,17 +1,1 @@
-# WinSnap
-
-给 Windows 拍一张系统快照：一条命令导出 sysinfo.csv 和 report.html，普通用户权限就行。
-
-```
-powershell -ExecutionPolicy Bypass -File .\collect.ps1 -OutDir .\report
-```
-
-跑完打开 report.html，系统版本、CPU、逻辑磁盘、内存 Top 10 进程、运行中服务数和 HKCU Run 自启动项都在里面。sysinfo.csv 是同一份数据的单行汇总，方便丢进 Excel 做前后对比。不传 -OutDir 时默认写到当前目录的 report 文件夹。
-
-![report.html 示例](sample.png)
-
-## 两个坑
-
-- PowerShell 5.1 的 `Export-Csv` / `Out-File` 要显式 `-Encoding UTF8`，`ConvertTo-Html` 出来的页面还得在 `<head>` 后补 `<meta charset="utf-8">`，不然中文系统名在浏览器里是乱码。
-- HKCU 的 Run 键在干净用户下可能不存在，脚本里用 try/catch 兜成 `(none)`，否则 `$ErrorActionPreference = "Stop"` 会把整个脚本直接停掉。
-
+IyBXaW5TbmFwCgrnu5kgV2luZG93cyDmi43kuIDlvKDns7vnu5/lv6vnhafjgILkuIDmnaHlkb3ku6Tlr7zlh7ogYHN5c2luZm8uY3N2YCDlkowgYHJlcG9ydC5odG1sYO+8jOaZrumAmueUqOaIt+adg+mZkOWwseiDvei3ke+8jOS4jeeUqOijheS7u+S9leS4nOilv+OAggoKYGBgCnBvd2Vyc2hlbGwgLUV4ZWN1dGlvblBvbGljeSBCeXBhc3MgLUZpbGUgLlxjb2xsZWN0LnBzMSAtT3V0RGlyIC5ccmVwb3J0CmBgYAoK5LiN5LygIGAtT3V0RGlyYCDlsLHlhpnliLDlvZPliY3nm67lvZXnmoQgYHJlcG9ydGAg5paH5Lu25aS544CCCgrpgILlkIjoo4XmnLrpqozmlLbjgIHmjpLmn6XliY3nmoTnirbmgIHnlZnlupXvvIzmiJbpmpTkuIDmrrXml7bpl7Tot5HkuIDmrKHlr7nmr5Tov5vnqIvmlbDjgIHoh6rlkK/liqjpobnlkozns7vnu5/nm5jliankvZnnqbrpl7TjgIJgc3lzaW5mby5jc3ZgIOaYr+WNleihjOaxh+aAu++8jOaWueS+v+S4oui/myBFeGNlbCDlgZrliY3lkI7lr7nmr5TjgIIKCiFbcmVwb3J0Lmh0bWwg56S65L6LXShzYW1wbGUucG5nKQoKIyMg5YaZ55qE5pe25YCZ6Lip5Yiw55qE5Lik5Liq5Z2RCgotIFBvd2VyU2hlbGwgNS4xIOeahCBgRXhwb3J0LUNzdmAgLyBgT3V0LUZpbGVgIOimgeaYvuW8jyBgLUVuY29kaW5nIFVURjhg77yMYENvbnZlcnRUby1IdG1sYCDlh7rmnaXnmoTpobXpnaLov5jlvpflnKggYDxoZWFkPmAg5ZCO6KGlIGA8bWV0YSBjaGFyc2V0PSJ1dGYtOCI+YO+8jOS4jeeEtuS4reaWh+ezu+e7n+WQjeWcqOa1j+iniOWZqOmHjOaYr+S5seeggeOAggotIEhLQ1Ug55qEIFJ1biDplK7lnKjlubLlh4DnlKjmiLfkuIvlj6/og73kuI3lrZjlnKjvvIzohJrmnKzph4znlKggdHJ5L2NhdGNoIOWFnOaIkCBgKG5vbmUpYO+8jOWQpuWImSBgJEVycm9yQWN0aW9uUHJlZmVyZW5jZSA9ICJTdG9wImAg5Lya5oqK5pW05Liq6ISa5pys55u05o6l5YGc5o6J44CCCg==
